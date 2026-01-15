@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wait for it...</title>
+  <style>
+    body {
+      background: black;
+      color: #ff4b5c;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #ff4b5c;
+      color: white;
+    }
+
+    #loading {
+      margin-top: 30px;
+      display: none;
+      font-size: 18px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.3; }
+    }
+
+    pre {
+      color: #ff4b5c;
+      font-size: 16px;
+      line-height: 16px;
+      margin-top: 40px;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Type something and trust the process 👀</h2>
+  <input id="nameInput" placeholder="Your name?" />
+  <button onclick="start()">Enter</button>
+
+  <div id="loading">Loading something special...</div>
+  <pre id="output"></pre>
+
+  <script>
+    function start() {
+      const inputName = document.getElementById("nameInput").value.trim();
+
+      // 🔐 CHANGE THIS TO HIS NAME (exact spelling)
+      const allowedName = "Adhithya";
+
+      const output = document.getElementById("output");
+      output.textContent = "";
+
+      if (inputName !== allowedName) {
+        output.textContent = "❌ Access denied.\nTry again.";
+        return;
+      }
+
+      document.getElementById("loading").style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        animateHeart(inputName);
+      }, 3000);
+    }
+
+    function animateHeart(name) {
+      const heartLines = [
+        "  ***     ***",
+        " *****   *****",
+        "******* *******",
+        "***************",
+        " *************",
+        "  ***********",
+        "    *******",
+        "      ***",
+        "       *",
+        "",
+        `Happy Birthday, ${name} ❤️`,
+        "",
+        "with love, your kuttan 💗"
+      ];
+
+      let i = 0;
+      const output = document.getElementById("output");
+
+      const interval = setInterval(() => {
+        output.textContent += heartLines[i] + "\n";
+        i++;
+        if (i === heartLines.length) clearInterval(interval);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
